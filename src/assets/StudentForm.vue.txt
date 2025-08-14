@@ -1,0 +1,123 @@
+<template>
+  <div class="card-container">
+    <el-card class="form-card">
+      <template #header>
+        <div class="card-header">
+          <span>Öğrenci Kayıt Formu</span>
+        </div>
+      </template>
+
+      <el-form :model="form" :rules="rules" ref="formRef" label-position="top">
+        <el-form-item label="Ad Soyad" prop="isim">
+          <el-input v-model="form.isim" placeholder="Ad Soyad" />
+        </el-form-item>
+
+        <el-form-item label="E-mail" prop="email">
+          <el-input v-model="form.email" placeholder="E-posta" />
+        </el-form-item>
+
+        <el-form-item label="Telefon" prop="telefon">
+          <el-input v-model="form.telefon" placeholder="Telefon" />
+        </el-form-item>
+
+        <el-form-item label="Sınıf" prop="sinif">
+          <el-select v-model="form.sinif" placeholder="Sınıf Seçiniz">
+            <el-option />
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="Not Ortalaması" prop="gpa">
+          <el-input
+            v-model.number="form.gpa"
+            placeholder="Örn: 3.45"
+            type="number"
+            step="0.01"
+            min="0"
+            max="4"
+          />
+        </el-form-item>
+
+        <el-form-item label="Kayıt Tarihi" prop="kayitTarihi">
+          <el-date-picker
+            v-model="form.kayitTarihi"
+            type="date"
+            placeholder="Kayıt tarihini seçin"
+            format="yyyy-MM-dd"
+            value-format="yyyy-MM-dd"
+            style="width: 100%"
+          />
+        </el-form-item>
+
+        <el-form-item>
+          <el-button type="primary" @click="submitForm">Kaydet</el-button>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <div></div>
+      </template>
+    </el-card>
+  </div>
+</template>
+
+<script>
+import { ref } from "vue";
+export default {
+  setup() {
+    const form = ref({
+      isim: "",
+      email: "",
+      telefon: "",
+      sinif: "",
+      kayitTarihi: "",
+      gpa: null,
+    });
+
+    // forma validasyon ekleeme
+    const rules = {
+      isim: [
+        {
+          required: true,
+          message: "Ad Soyad alanı zorunludur",
+          trigger: "blur",
+        },
+      ],
+      email: [
+        { required: true, message: "E-posta zorunlu", trigger: "blur" },
+        {
+          type: "email",
+          message: "geçerli bir e-posta giriniz",
+          trigger: ["blur", "change"],
+        },
+      ],
+      telefon: [
+        { required: true, message: "telefon zorunlu", trigger: "blur" },
+      ],
+      sinif: [{ required: true, message: "sınıf seçiniz", trigger: "change" }],
+      kayitTarihi: [
+        { required: true, message: "Tarhi Zorunludur", trigger: "change" },
+      ],
+      gpa: [{type: "number", min: 0, max: 4, message: "0 ile 4 arasında bir değer giriniz", trigger: "blur",},],
+    };
+
+    return { form, rules };
+  },
+};
+</script>
+
+<style scoped>
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-top: 4rem;
+  background-color: white;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 800px;
+  padding: 1rem;
+}
+</style>
